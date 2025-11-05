@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Internship Portal — Glassy</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <button id="menuBtn" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span class="bar bar1"></span>
+      <span class="bar bar2"></span>
+      <span class="bar bar3"></span>
+    </button>
+
+    <div class="brand">
+      <h1>Internship Portal</h1>
+    </div>
+
+    <div class="controls">
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <h2>Menu</h2>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link">🏠 Home</a></li>
+          <li><a href="#about" class="nav-link">ℹ️ About</a></li>
+          <li><a href="#internships" class="nav-link">💼 Internships</a></li>
+          <li><a href="#contact" class="nav-link">✉️ Apply</a></li>
+          <li><a href="#info" class="nav-link">📍 Info</a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="main">
+    <section id="home" class="glass section">
+      <h2>Welcome</h2>
+      <p class="lead">Discover thoughtfully curated internship opportunities — designed for first-time applicants and early career builders.</p>
+    </section>
+
+    <section id="about" class="glass section">
+      <h2>About Us</h2>
+      <p>We connect motivated students and fresh graduates with top organizations, providing mentorship, hands-on projects and career guidance.</p>
+    </section>
+
+    <section id="internships" class="glass section">
+      <h2>Available Internships</h2>
+      <p class="sub">Below are active listings — each shows duration, stipend and location. Click <em>Apply</em> to start the application modal.</p>
+
+      <div class="internship-grid">
+        <article class="intern-card">
+          <div class="card-content">
+            <h3>Frontend Developer</h3>
+            <p>Build responsive UIs and reusable components using HTML, CSS and JavaScript (React optional).</p>
+            <ul class="meta">
+              <li><strong>Duration:</strong> 3 months</li>
+              <li><strong>Stipend:</strong> ₹8,000 / month</li>
+              <li><strong>Location:</strong> Remote</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="apply-now" data-role="Frontend Developer">Apply</button>
+          </div>
+        </article>
+
+        <article class="intern-card">
+          <div class="card-content">
+            <h3>Data Science Intern</h3>
+            <p>Work with real datasets, prepare features, train models and visualize insights using Python.</p>
+            <ul class="meta">
+              <li><strong>Duration:</strong> 4 months</li>
+              <li><strong>Stipend:</strong> ₹10,000 / month</li>
+              <li><strong>Location:</strong> Bangalore (Hybrid)</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="apply-now" data-role="Data Science Intern">Apply</button>
+          </div>
+        </article>
+
+        <article class="intern-card">
+          <div class="card-content">
+            <h3>AI/ML Engineer</h3>
+            <p>Design and deploy machine learning systems, optimize models and participate in research-oriented projects.</p>
+            <ul class="meta">
+              <li><strong>Duration:</strong> 6 months</li>
+              <li><strong>Stipend:</strong> ₹12,000 / month</li>
+              <li><strong>Location:</strong> Hybrid (Chennai)</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="apply-now" data-role="AI/ML Engineer">Apply</button>
+          </div>
+        </article>
+
+        <article class="intern-card">
+          <div class="card-content">
+            <h3>UI / UX Designer</h3>
+            <p>Create user journeys, wireframes and hi-fi prototypes — work closely with product teams to ship delightful UX.</p>
+            <ul class="meta">
+              <li><strong>Duration:</strong> 3 months</li>
+              <li><strong>Stipend:</strong> ₹7,000 / month</li>
+              <li><strong>Location:</strong> Remote</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="apply-now" data-role="UI/UX Designer">Apply</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="glass section">
+      <h2>Apply / Contact</h2>
+      <p class="sub">Fill this form to apply or ask a question — we’ll save your submission locally and show a confirmation message.</p>
+
+      <form id="detailsForm" class="form">
+        <label for="roleSelect">Applying For</label>
+        <select id="roleSelect" required>
+          <option value="">Choose a role...</option>
+          <option>Frontend Developer</option>
+          <option>Data Science Intern</option>
+          <option>AI/ML Engineer</option>
+          <option>UI/UX Designer</option>
+        </select>
+
+        <label for="name">Full Name</label>
+        <input id="name" type="text" placeholder="Your full name" required />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required />
+
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" type="tel" placeholder="+91 98xxxx xxxx" />
+
+        <label for="message">Message / Portfolio link (optional)</label>
+        <textarea id="message" rows="4" placeholder="A short message or link to portfolio"></textarea>
+
+        <div class="form-row">
+          <button type="submit" class="submit-btn">Submit</button>
+          <button type="button" id="clearForm" class="muted-btn">Clear</button>
+        </div>
+
+        <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="info" class="glass section contact-info">
+      <h2>Contact Information</h2>
+      <p>📧 <a href="mailto:info@internportal.com">info@internportal.com</a></p>
+      <p>📞 +91 98765 43210</p>
+      <p>🏢 123 Career Street, Hyderabad, India</p>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn">LinkedIn</a> ·
+        <a href="#" aria-label="Twitter">Twitter</a> ·
+        <a href="#" aria-label="Website">Website</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Apply Banner -->
+  <div id="applyBanner" class="apply-banner" role="region" aria-label="Apply">
+    <div class="banner-text">🚀 Ready to apply? Quick-apply below.</div>
+    <button id="bannerApply" class="apply-cta">Apply Now</button>
+  </div>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="back-to-top" title="Back to top">⬆</button>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>© 2025 Internship Portal</div>
+    <div>Made with ♥ by Pavan</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
